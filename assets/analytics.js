@@ -1,20 +1,28 @@
 (() => {
   'use strict';
-  const id='G-J9PRGSRE1M', key='coevo-analytics-consent';
+  const id='G-J9PRGSRE1M', key='coevo-analytics-consent-v2', legacyKey='coevo-analytics-consent';
   const supports=new Set(['README.md','RESEARCH.md','PRINCIPLES.md','ROADMAP.md','LICENSE.md']);
   const labels={
-    ko:{settings:'분석 설정',before:'방문 통계 분석에 ',after:'를 사용합니다. 동의 여부는 언제든 변경할 수 있습니다.',yes:'동의',no:'거부'},
-    en:{settings:'Analytics settings',before:'We use ',after:' for visitor statistics. You can change your consent at any time.',yes:'Accept',no:'Decline'}
+    ko:{settings:'분석 설정',before:'방문 통계 분석에 ',after:'를 사용합니다. 쿠키를 거부해도 쿠키 없는 제한적 측정 데이터는 전송됩니다. 쿠키 설정은 언제든 변경할 수 있습니다.',yes:'쿠키 허용',no:'쿠키 거부'},
+    en:{settings:'Analytics settings',before:'We use ',after:' for visitor statistics. Limited cookieless measurement data is sent even if you decline cookies. You can change your cookie settings at any time.',yes:'Allow cookies',no:'Decline cookies'}
   };
   const settings=document.getElementById('analytics-settings');
   if(!settings)return;
-  let choice=null, active=false;
-  try{choice=localStorage.getItem(key)}catch(e){}
+  let choice=null, active=false, legacyOptOut=false;
+  try{
+    choice=localStorage.getItem(key);
+    if(choice!=='granted'&&choice!=='denied'){
+      const old=localStorage.getItem(legacyKey);
+      if(old==='granted')choice='granted';
+      else if(old==='denied')legacyOptOut=true;
+    }
+  }catch(e){}
   if(choice!=='granted'&&choice!=='denied')choice=null;
-  // Basic consent mode: do not request Google scripts or send data before explicit consent.
-  window['ga-disable-'+id]=true;
+  // Preserve the previous full opt-out until the visitor chooses under the updated notice.
+  window['ga-disable-'+id]=legacyOptOut;
   const panel=document.createElement('aside');
   panel.className='analytics-consent';
+  panel.id='analytics-consent-panel';
   panel.setAttribute('aria-labelledby','analytics-consent-text');
   panel.hidden=choice!==null;
   const notice=document.createElement('p');notice.id='analytics-consent-text';
@@ -25,7 +33,7 @@
   const accept=document.createElement('button'),decline=document.createElement('button');
   accept.type=decline.type='button';actions.append(accept,decline);
   panel.append(notice,actions);document.body.append(panel);
-  settings.setAttribute('aria-controls','analytics-consent-text');
+  settings.setAttribute('aria-controls','analytics-consent-panel');
   function localize(){
     const lang=document.documentElement.lang==='ko'?'ko':'en', t=labels[lang];
     settings.textContent=t.settings;before.textContent=t.before;after.textContent=t.after;
@@ -51,7 +59,7 @@
     window.dataLayer=window.dataLayer||[];
     window.gtag=function(){window.dataLayer.push(arguments)};
     window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(choice==='granted')window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     window.gtag('js',new Date());
     window.gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:safeLocation(),page_referrer:safeReferrer(),cookie_domain:location.hostname, ...context()});
     const tag=document.createElement('script');tag.async=true;
@@ -65,19 +73,21 @@
   function save(value){
     choice=value;try{localStorage.setItem(key,value)}catch(e){}
     panel.hidden=true;settings.setAttribute('aria-expanded','false');
-    if(value==='granted')start();
-    else if(active){
-      // Stop this tag immediately, clear its first-party cookies, and reload without the Google script.
-      window['ga-disable-'+id]=true;active=false;
-      removeCookies();location.reload();
-    }else removeCookies();
+    legacyOptOut=false;
+    if(!active){if(value==='denied')removeCookies();start();}
+    else{
+      // Advanced mode: deny analytics storage, not cookieless measurement.
+      window.gtag('consent','update',{analytics_storage:value,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      if(value==='denied')removeCookies();
+    }
   }
-  function event(name){if(active&&choice==='granted')window.gtag('event',name,{...context(),page_location:safeLocation()})}
+  function event(name){if(active&&!legacyOptOut)window.gtag('event',name,{...context(),page_location:safeLocation()})}
   accept.addEventListener('click',()=>save('granted'));
   decline.addEventListener('click',()=>save('denied'));
   settings.addEventListener('click',()=>{panel.hidden=!panel.hidden;settings.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)accept.focus()});
   document.addEventListener('coevo:language',()=>{localize();event('language_change')});
   document.addEventListener('click',e=>{if(e.target.closest('[data-contact]'))event('contact_click');else if(e.target.closest('.support a'))event('support_click')},true);
   localize();settings.setAttribute('aria-expanded',String(!panel.hidden));
-  if(choice==='granted')start();
+  if(choice!=='granted')removeCookies();
+  if(!legacyOptOut)start();
 })();
