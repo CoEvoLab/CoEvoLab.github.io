@@ -1,0 +1,16 @@
+#document-back{margin-top:24px;background:none;border:1px solid #725b34;color:#e8c987;border-radius:999px;padding:6px 16px;cursor:pointer;font:inherit;font-size:.92rem}
+.document-content{padding-top:22px;overflow-wrap:anywhere}
+.document-content h1{font-size:2rem;line-height:1.35;margin:8px 0 18px}
+.document-content h2{margin-top:34px}
+.document-content h3,.document-content h4{margin:24px 0 8px}
+.document-content p,.document-content li{line-height:1.8}
+.document-content li{margin:6px 0}
+.document-content ul,.document-content ol{padding-left:24px}
+.document-content blockquote{margin:18px 0}
+.document-content .document-table{overflow-x:auto;margin:16px 0}
+.document-content table{border-collapse:collapse;width:100%;min-width:430px;font-size:.92rem}
+.document-content th,.document-content td{border:1px solid #333;padding:10px 12px;text-align:left;vertical-align:top}
+.document-content th{color:#e8c987;background:#1c1810}
+.document-content code{overflow-wrap:anywhere}
+.document-content pre{overflow:auto}
+@media(max-width:400px){.document-content h1{font-size:1.75rem}.document-content th,.document-content td{padding:8px}}
