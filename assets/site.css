@@ -77,3 +77,10 @@ html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
 
 .contact button{color:#e8c987;background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}
 footer a{color:inherit}
+
+#analytics-settings{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.analytics-consent{position:fixed;z-index:20;bottom:16px;left:16px;right:16px;max-width:660px;margin:0 auto;padding:14px 16px;background:var(--panel);border:1px solid var(--gold);border-radius:12px;box-shadow:0 4px 24px #0009;font-size:.93rem;color:var(--light)}
+.analytics-consent[hidden]{display:none}
+.analytics-consent p{margin:0 0 12px}
+.analytics-consent-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.analytics-consent-actions button{border:1px solid var(--gold);border-radius:999px;padding:5px 16px;background:transparent;color:var(--gold);font:inherit;cursor:pointer}
