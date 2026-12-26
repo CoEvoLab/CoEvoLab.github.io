@@ -41,4 +41,4 @@ If access to humanity's shared knowledge is concentrated in a few companies, a s
 
 ## License
 
-These documents are published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They may be quoted, translated, and reused with attribution.
+New research materials published under the new license from December 27, 2026 are governed by the [CoEvoLab Research License v1.0](LICENSE.md). Rights already granted for earlier CC BY 4.0 materials remain in effect.

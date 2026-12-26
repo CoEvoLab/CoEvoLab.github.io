@@ -1,5 +1,5 @@
 (() => {
-  const docs=new Set(['README.md','RESEARCH.md','PRINCIPLES.md','ROADMAP.md']);
+  const docs=new Set(['README.md','RESEARCH.md','PRINCIPLES.md','ROADMAP.md','LICENSE.md']);
   const article=document.getElementById('document-content');
   const requested=new URLSearchParams(location.search).get('doc');
   const filename=docs.has(requested)?requested:'README.md';
