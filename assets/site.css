@@ -71,3 +71,6 @@ blockquote{border-left:3px solid var(--gold);margin:24px 0;padding:4px 20px;colo
 @media(max-width:740px){.hero{grid-template-columns:1fr;text-align:center;gap:20px;padding-top:26px}.hero img{width:min(100%,320px)}.actions{justify-content:center}.area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.comparison{grid-template-columns:repeat(2,minmax(0,1fr))}.roadmap{grid-template-columns:1fr;gap:0}.roadmap li{padding:0 0 18px 54px;min-height:72px}.roadmap-marker{position:absolute;top:0;left:0}.roadmap li::before{top:19px;bottom:0;width:1px;height:auto;left:19px;right:auto}.roadmap-body{padding:3px 0 0}.roadmap-body p{margin:5px 0}.site-header{justify-content:center}.site-nav{justify-content:center;gap:8px 15px}}
 @media(max-width:400px){main{padding:20px 16px 56px}.area-grid{grid-template-columns:1fr}.area-card{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px}.area-card .area-icon{grid-row:span 2}.logo-story{grid-template-columns:1fr}.logo-story img{max-width:160px;margin:auto}}
 html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
+
+.contact{margin:24px 0 0;text-align:center;font-size:.93rem;overflow-wrap:anywhere}
+.contact a{color:#e8c987}
