@@ -42,4 +42,4 @@ Project Co-Evolution
 
 ## 라이선스
 
-이 저장소의 문서는 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ko)으로 공개합니다. 출처를 밝히면 자유롭게 인용·번역·재사용할 수 있습니다.
+2026년 12월 27일부터 새로 공개하는 연구 자료는 [CoEvoLab Research License v1.0](LICENSE.md)을 적용합니다. 기존 CC BY 4.0 공개 자료에 이미 부여된 권리는 유지됩니다.
