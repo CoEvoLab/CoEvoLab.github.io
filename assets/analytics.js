@@ -4,6 +4,7 @@
   const supports=new Set(['README.md','RESEARCH.md','PRINCIPLES.md','ROADMAP.md','LICENSE.md']);
   const labels={
     ko:{settings:'분석 설정',before:'방문 통계 분석에 ',after:'를 사용합니다. 쿠키를 거부해도 쿠키 없는 제한적 측정 데이터는 전송됩니다. 쿠키 설정은 언제든 변경할 수 있습니다.',yes:'쿠키 허용',no:'쿠키 거부'},
+    ja:{settings:'アクセス解析の設定',before:'訪問統計の分析に',after:'を使用します。Cookieを拒否しても、Cookieを使わない限定的な計測データが送信されます。Cookieの設定はいつでも変更できます。',yes:'Cookieを許可',no:'Cookieを拒否'},
     en:{settings:'Analytics settings',before:'We use ',after:' for visitor statistics. Limited cookieless measurement data is sent even if you decline cookies. You can change your cookie settings at any time.',yes:'Allow cookies',no:'Decline cookies'}
   };
   const settings=document.getElementById('analytics-settings');
@@ -35,7 +36,7 @@
   panel.append(notice,actions);document.body.append(panel);
   settings.setAttribute('aria-controls','analytics-consent-panel');
   function localize(){
-    const lang=document.documentElement.lang==='ko'?'ko':'en', t=labels[lang];
+    const lang=['ko','ja'].includes(document.documentElement.lang)?document.documentElement.lang:'en', t=labels[lang];
     settings.textContent=t.settings;before.textContent=t.before;after.textContent=t.after;
     privacy.href='https://policies.google.com/technologies/partner-sites?hl='+lang;
     accept.textContent=t.yes;decline.textContent=t.no;
@@ -44,13 +45,13 @@
     const src=new URL(location.href),u=new URL(src.pathname,src.origin);
     const doc=src.searchParams.get('doc');
     if(src.pathname.endsWith('/document.html')&&supports.has(doc))u.searchParams.set('doc',doc);
-    u.searchParams.set('lang',document.documentElement.lang==='ko'?'ko':'en');return u.href;
+    u.searchParams.set('lang',['ko','ja'].includes(document.documentElement.lang)?document.documentElement.lang:'en');return u.href;
   }
   function safeReferrer(){
     try{const r=new URL(document.referrer);return r.origin===location.origin?r.origin+r.pathname:r.origin+'/'}catch(e){return ''}
   }
   function context(){
-    const lang=document.documentElement.lang==='ko'?'ko':'en',src=new URL(location.href),doc=src.searchParams.get('doc');
+    const lang=['ko','ja'].includes(document.documentElement.lang)?document.documentElement.lang:'en',src=new URL(location.href),doc=src.searchParams.get('doc');
     return {content_language:lang,document_name:src.pathname.endsWith('/document.html')?(supports.has(doc)?doc:'README.md'):'none'};
   }
   function start(){
