@@ -1,0 +1,45 @@
+# CoEvoLab
+
+> An independent research project on humanity–AI coexistence and co-evolution. Research is in preparation; proposed experiments are not completed results.
+
+Public document index. Search and citation are welcome subject to applicable license terms; this file does not grant permission for AI training, bulk collection, or commercial use. See the research license in each language.
+
+## 한국어
+
+- [Homepage](https://coevolab.github.io/?lang=ko)
+- [About](https://coevolab.github.io/about.html?lang=ko)
+- [CoEvo](https://coevolab.github.io/docs/ko/README.md)
+- [연구 분야](https://coevolab.github.io/docs/ko/RESEARCH.md)
+- [참여 원칙](https://coevolab.github.io/docs/ko/PRINCIPLES.md)
+- [실험과 공개 계획](https://coevolab.github.io/docs/ko/ROADMAP.md)
+- [CoEvoLab Research License v1.0](https://coevolab.github.io/docs/ko/LICENSE.md)
+
+## English
+
+- [Homepage](https://coevolab.github.io/?lang=en)
+- [About](https://coevolab.github.io/about.html?lang=en)
+- [CoEvo](https://coevolab.github.io/docs/en/README.md)
+- [Research Areas](https://coevolab.github.io/docs/en/RESEARCH.md)
+- [Participation Principles](https://coevolab.github.io/docs/en/PRINCIPLES.md)
+- [Experiments and Publication Roadmap](https://coevolab.github.io/docs/en/ROADMAP.md)
+- [CoEvoLab Research License v1.0](https://coevolab.github.io/docs/en/LICENSE.md)
+
+## 日本語
+
+- [Homepage](https://coevolab.github.io/?lang=ja)
+- [About](https://coevolab.github.io/about.html?lang=ja)
+- [CoEvo](https://coevolab.github.io/docs/ja/README.md)
+- [研究分野](https://coevolab.github.io/docs/ja/RESEARCH.md)
+- [参加原則](https://coevolab.github.io/docs/ja/PRINCIPLES.md)
+- [実験と公開計画](https://coevolab.github.io/docs/ja/ROADMAP.md)
+- [CoEvoLab Research License v1.0](https://coevolab.github.io/docs/ja/LICENSE.md)
+
+## 简体中文
+
+- [Homepage](https://coevolab.github.io/?lang=zh-CN)
+- [About](https://coevolab.github.io/about.html?lang=zh-CN)
+- [CoEvo](https://coevolab.github.io/docs/zh-CN/README.md)
+- [研究领域](https://coevolab.github.io/docs/zh-CN/RESEARCH.md)
+- [参与原则](https://coevolab.github.io/docs/zh-CN/PRINCIPLES.md)
+- [实验与公开计划](https://coevolab.github.io/docs/zh-CN/ROADMAP.md)
+- [CoEvoLab Research License v1.0](https://coevolab.github.io/docs/zh-CN/LICENSE.md)
