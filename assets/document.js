@@ -38,7 +38,7 @@
       const heading=article.querySelector('h1');
       if(heading)document.title=heading.textContent+' — CoEvoLab';
       for(const table of article.querySelectorAll('table')){
-        const wrapper=document.createElement('div');wrapper.className='document-table';table.before(wrapper);wrapper.append(table);
+        const wrapper=document.createElement('div');wrapper.className='document-table';wrapper.tabIndex=0;wrapper.setAttribute('role','region');wrapper.setAttribute('aria-label',Array.from(table.querySelectorAll('thead th')).map(th=>th.textContent).join(' · ')||heading?.textContent||document.title);table.before(wrapper);wrapper.append(table);
       }
     }catch(e){if(id===requestId)status(T[lang].doc_error)}
     finally{if(id===requestId)article.setAttribute('aria-busy','false')}

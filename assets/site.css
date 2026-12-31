@@ -87,3 +87,43 @@ footer a{color:inherit}
 
 .topic-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;list-style:none;margin:24px 0 0;padding:0;font-size:.88rem;color:var(--gold)}
 .topic-tags li{border:1px solid #3b3323;border-radius:999px;background:#17140f;padding:2px 10px;white-space:nowrap}
+
+/* Optional accessibility controls; standard appearance is unchanged when inactive. */
+.lang{flex-wrap:wrap;align-items:center;max-width:100%}
+.lang #a11y-toggle{display:inline-flex;align-items:center;justify-content:center;border-color:#725b34;color:var(--gold);padding:0;width:34px;min-height:34px;flex:none}
+.lang #a11y-toggle:hover{border-color:var(--gold)}
+.skip-link{position:fixed;top:8px;left:8px;z-index:40;padding:8px 16px;background:var(--bg);color:var(--light);border:2px solid var(--gold);border-radius:6px;transform:translateY(calc(-100% - 16px))}
+.skip-link:focus{transform:none}
+[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#a11y-panel:not([open]){display:none}
+#a11y-panel{width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;box-sizing:border-box;margin:auto;border:1px solid var(--gold);border-radius:12px;background:var(--panel);color:var(--light);padding:16px;overflow-wrap:anywhere;overscroll-behavior:contain}
+#a11y-panel::backdrop{background:#000b}
+.a11y-header{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.a11y-header h2{font-size:1.2rem;margin:0;padding:0;border:0}
+#a11y-panel button{background:var(--bg);border:1px solid #806940;border-radius:8px;padding:6px 12px;color:var(--gold);font:inherit;min-height:44px;min-width:44px;cursor:pointer;overflow-wrap:anywhere}
+#a11y-panel button[aria-pressed=true]{background:var(--gold);color:#0a0a0a;font-weight:600}
+#a11y-panel button:disabled{opacity:.55;cursor:default}
+.a11y-group{margin-top:14px;padding-top:12px;border-top:1px solid #555}
+.a11y-group p{margin:0 0 8px}
+.a11y-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#a11y-size-value{font-variant-numeric:tabular-nums;min-width:3.4em;text-align:center}
+#a11y-reset{margin-top:16px}
+#a11y-speech-status:empty{display:none}
+html[data-a11y-size="125"]{font-size:125%}
+html[data-a11y-size="150"]{font-size:150%}
+html[data-a11y-size="175"]{font-size:175%}
+html[data-a11y-size="200"]{font-size:200%}
+html[data-a11y-size] body{overflow-wrap:anywhere}
+html[data-a11y-size] .analytics-consent{max-height:50vh;overflow:auto}
+html[data-a11y-size] .roadmap-body,html[data-a11y-size] .card,html[data-a11y-size] .comparison-item{min-width:0}
+html[data-a11y-size] .topic-tags li{white-space:normal}
+html[data-a11y-contrast="true"]{--bg:#000;--panel:#000;--border:#fff;--gold:#ffdf65;--light:#fff;--muted:#fff}
+html[data-a11y-contrast="true"] body{color:#fff;background:#000}
+html[data-a11y-contrast="true"] :is(.site-nav a,footer,.hero-summary,.status,.vision,.area-card p,.roadmap-body p,.comparison-item p,.budget,.experiment-summary,.current,blockquote,.topic-tags,footer a){color:#fff}
+html[data-a11y-contrast="true"] :is(.site-nav a,.doc-links a,.detail-link,.contact button,.support a,footer a,#analytics-settings,a){color:#ffdf65;text-decoration:underline}
+html[data-a11y-contrast="true"] :is(.card,.vision,.doc-links a,.topic-tags li,.document-content th,.document-content td,.area-icon,.roadmap-marker,.roadmap li:first-child .roadmap-marker,.model-node,.analytics-consent,#a11y-panel){background:#000;border-color:#fff;color:#fff}
+html[data-a11y-contrast="true"] :is(.site-header,h2,.a11y-group,.roadmap li::before,.budget){border-color:#fff}
+html[data-a11y-contrast="true"] :is(.lang button,.status,.current,.actions a,#document-back,.analytics-consent-actions button,#a11y-panel button){border-color:#fff;color:#fff}
+html[data-a11y-contrast="true"] :is(.lang button.active,.actions a:first-child,#a11y-panel button[aria-pressed=true],.support a:hover,.support a:focus-visible){background:#ffdf65;color:#000;border-color:#ffdf65}
+html[data-a11y-contrast="true"] :is(.skip-link:focus,a:focus-visible,button:focus-visible,[tabindex]:focus-visible){outline:3px solid #ffdf65;outline-offset:3px}
+@media(forced-colors:active){#a11y-panel,.skip-link,.lang #a11y-toggle{border:1px solid ButtonText}.lang button.active,#a11y-panel button[aria-pressed=true]{border:2px solid Highlight}.a11y-header svg{forced-color-adjust:auto}}
