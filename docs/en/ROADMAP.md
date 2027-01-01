@@ -15,7 +15,7 @@ For example, find routes satisfying multiple constraints in a train timetable de
 
 1. Investigate existing open-source projects' communication protocols, distributed inference, privacy approaches, and licenses. Distinguish opportunities for reuse, joint development, and independent development.
 2. Test independent operation and memory transfer on personal devices. Document a minimal protocol for exchanging tasks, constraints, answers, evidence, and errors, and verify that multiple devices can cooperate without dependence on a specific model or central server.
-3. Consider AI Commander for multi-model collaboration and evaluation, and STARI for user input and result verification. Neither project will be a mandatory dependency.
+3. Evaluate tools for multi-model collaboration and assessment, user input, and result verification. No specific project will be a mandatory dependency.
 4. Review repository history and permission to publish materials before release. Distinguish usage terms for code, model weights, and data, and discuss conditions for commercial use and sharing improvements.
 5. Document participation and decision-making procedures in English and Korean at publication. Developers can contribute to implementation and reproducibility; other participants can contribute to task design and error review. Publish experiment methods and failures too.
 
