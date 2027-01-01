@@ -52,7 +52,6 @@
 | Galaxy Fold8及旧款Galaxy智能手机 | 屏幕选择、草图绘制、纠正输入和独立实验控制。 |
 | LG HomeBoy | 音频提示播放与控制测试。 |
 | MacBook Air M1及Debian服务器 | 本地分析与去标识化评估指标的纵向比较。 |
-| AI Commander | 将多种输入整合后传给AI，并比较用户的纠正结果。 |
 
 ### 长期研究方向
 

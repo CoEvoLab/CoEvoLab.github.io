@@ -52,7 +52,6 @@ In an initial use case, users select related elements in a workspace and sketch 
 | Galaxy Fold8 and older Galaxy smartphones | On-screen selection, sketches, corrective input, and separate experimental control. |
 | LG HomeBoy | Audio cue playback and control tests. |
 | MacBook Air M1 and Debian server | Local analysis and longitudinal comparison of de-identified evaluation metrics. |
-| AI Commander | Combine multiple inputs for AI and compare users' corrections. |
 
 ### Long-term research directions
 
