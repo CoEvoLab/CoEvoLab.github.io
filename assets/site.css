@@ -55,8 +55,8 @@ h3{font-size:1.06rem;margin:0;color:var(--gold);line-height:1.4}
 .experiment-summary{color:#ccc;font-size:.92rem}
 .doc-links{display:flex;flex-wrap:wrap;gap:10px}
 .doc-links a{border:1px solid #3b3323;background:#17140f;border-radius:8px;padding:8px 12px;text-decoration:none;font-size:.9rem}
-.support{margin:32px 0 0;text-align:center}
-.support a{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:5px 18px;color:#e8c987;text-decoration:none;font-weight:600}
+.support{margin:32px 0 0;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.support a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--gold);border-radius:999px;padding:5px 18px;color:#e8c987;text-decoration:none;font-weight:600}
 .support a:hover,.support a:focus-visible{background:var(--gold);color:#0a0a0a}
 footer{margin-top:32px;color:#888;font-size:.9rem;text-align:center}
 .about-page{max-width:760px}
