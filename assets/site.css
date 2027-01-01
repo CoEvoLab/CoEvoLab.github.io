@@ -58,6 +58,9 @@ h3{font-size:1.06rem;margin:0;color:var(--gold);line-height:1.4}
 .support{margin:32px 0 0;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .support a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--gold);border-radius:999px;padding:5px 18px;color:#e8c987;text-decoration:none;font-weight:600}
 .support a:hover,.support a:focus-visible{background:var(--gold);color:#0a0a0a}
+.support-qr{flex-basis:100%;display:flex;justify-content:center;margin-top:4px}
+.support .support-qr a{padding:0;border:0;border-radius:8px;line-height:0}
+.support-qr img{display:block;width:200px;max-width:100%;height:auto;background:#fff;padding:24px;border-radius:8px}
 footer{margin-top:32px;color:#888;font-size:.9rem;text-align:center}
 .about-page{max-width:760px}
 .about-intro{padding-top:30px}
